@@ -1,0 +1,46 @@
+import { sql } from "@vercel/postgres";
+
+// Idempotent schema creation. Called from /api/init-db once after deploy, and
+// re-running it is safe.
+export async function ensureSchema() {
+  await sql`
+    CREATE TABLE IF NOT EXISTS submissions (
+      id            SERIAL PRIMARY KEY,
+      group_id      VARCHAR(8)  NOT NULL,
+      rater_name    VARCHAR(255) NOT NULL,
+      submitted_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      UNIQUE (group_id, rater_name)
+    );
+  `;
+  await sql`
+    CREATE TABLE IF NOT EXISTS ratings (
+      id              SERIAL PRIMARY KEY,
+      submission_id   INTEGER NOT NULL REFERENCES submissions(id) ON DELETE CASCADE,
+      ratee_name      VARCHAR(255) NOT NULL,
+      assignment_id   VARCHAR(32)  NOT NULL,
+      rating          VARCHAR(8)   NOT NULL CHECK (rating IN ('up','down')),
+      comment         TEXT
+    );
+  `;
+  await sql`
+    CREATE INDEX IF NOT EXISTS ratings_submission_id_idx ON ratings(submission_id);
+  `;
+}
+
+export type SubmissionRow = {
+  id: number;
+  group_id: string;
+  rater_name: string;
+  submitted_at: string;
+};
+
+export type RatingRow = {
+  id: number;
+  submission_id: number;
+  ratee_name: string;
+  assignment_id: string;
+  rating: "up" | "down";
+  comment: string | null;
+};
+
+export { sql };
