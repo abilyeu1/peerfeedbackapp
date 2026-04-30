@@ -57,15 +57,8 @@ export async function POST(req: NextRequest) {
 
   await ensureSchema();
 
-  // Reject if this student has already submitted (one-shot policy).
-  const existing = await sql<{ id: number }>`
-    SELECT id FROM submissions
-    WHERE group_id = ${body.groupId} AND rater_name = ${body.raterName}
-    LIMIT 1
-  `;
-  if (existing.rows.length > 0) {
-    return NextResponse.json({ error: "already_submitted" }, { status: 409 });
-  }
+  // Multiple submissions per student are allowed. The admin dashboard shows
+  // the latest one and the Excel export includes every submission.
 
   // Insert submission, then ratings.
   const ins = await sql<{ id: number }>`

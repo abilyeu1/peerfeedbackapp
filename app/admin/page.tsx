@@ -10,25 +10,24 @@ export default async function AdminPage() {
   if (!isAdminAuthenticated()) redirect("/admin/login");
 
   await ensureSchema();
+  // Most recent first so we can pick the latest submission per student.
   const submissions = await sql<{
     group_id: string;
     rater_name: string;
     submitted_at: string;
-  }>`SELECT group_id, rater_name, submitted_at FROM submissions ORDER BY submitted_at ASC`;
+  }>`SELECT group_id, rater_name, submitted_at FROM submissions ORDER BY submitted_at DESC`;
 
-  const submittedKey = new Set(
-    submissions.rows.map((r) => `${r.group_id}|${r.rater_name}`)
-  );
   const students = getAllStudents().map((s) => {
-    const found = submissions.rows.find(
+    const subs = submissions.rows.filter(
       (r) => r.group_id === s.groupId && r.rater_name === s.name
     );
     return {
       groupId: s.groupId,
       groupName: s.groupName,
       name: s.name,
-      submitted: submittedKey.has(`${s.groupId}|${s.name}`),
-      submittedAt: found?.submitted_at ?? null,
+      submitted: subs.length > 0,
+      submittedAt: subs[0]?.submitted_at ?? null,
+      submissionCount: subs.length,
     };
   });
 

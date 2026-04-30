@@ -9,6 +9,7 @@ type Student = {
   name: string;
   submitted: boolean;
   submittedAt: string | null;
+  submissionCount: number;
 };
 
 type Totals = { total: number; submitted: number; pending: number };
@@ -120,7 +121,8 @@ export default function AdminClient({
               <th className="px-4 py-3 text-left font-medium text-slate-600">Group</th>
               <th className="px-4 py-3 text-left font-medium text-slate-600">Student</th>
               <th className="px-4 py-3 text-left font-medium text-slate-600">Status</th>
-              <th className="px-4 py-3 text-left font-medium text-slate-600">Submitted at</th>
+              <th className="px-4 py-3 text-left font-medium text-slate-600">Submissions</th>
+              <th className="px-4 py-3 text-left font-medium text-slate-600">Latest submission</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -139,6 +141,9 @@ export default function AdminClient({
                     </span>
                   )}
                 </td>
+                <td className="px-4 py-3 text-slate-700">
+                  {s.submissionCount > 0 ? s.submissionCount : "-"}
+                </td>
                 <td className="px-4 py-3 text-slate-600">
                   {s.submittedAt ? new Date(s.submittedAt).toLocaleString() : "-"}
                 </td>
@@ -146,7 +151,7 @@ export default function AdminClient({
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={4} className="px-4 py-6 text-center text-slate-500">
+                <td colSpan={5} className="px-4 py-6 text-center text-slate-500">
                   No students match this filter.
                 </td>
               </tr>

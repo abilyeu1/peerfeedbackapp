@@ -30,6 +30,16 @@ export async function GET() {
   const assignmentLabel = (aid: string) =>
     ASSIGNMENTS.find((a) => a.id === aid)?.label ?? aid;
 
+  // Format as "YYYY-MM-DD HH:MM:SS" so it sorts naturally and is easy to scan.
+  const fmtTimestamp = (iso: string) => {
+    const d = new Date(iso);
+    const pad = (n: number) => n.toString().padStart(2, "0");
+    return (
+      `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ` +
+      `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
+    );
+  };
+
   const data = rows.rows.map((r) => ({
     Group: groupName(r.group_id),
     Rater: r.rater_name,
@@ -37,7 +47,7 @@ export async function GET() {
     Assignment: assignmentLabel(r.assignment_id),
     Rating: r.rating === "up" ? "Thumbs Up" : "Thumbs Down",
     Comment: r.comment ?? "",
-    "Submitted At": new Date(r.submitted_at).toISOString(),
+    "Submitted At": fmtTimestamp(r.submitted_at),
   }));
 
   const wb = XLSX.utils.book_new();

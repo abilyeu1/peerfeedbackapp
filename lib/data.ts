@@ -13,10 +13,10 @@ export type Assignment = {
 };
 
 export const GROUPS: Group[] = [
-  { id: "A", name: "Topic A", members: ["Eileen Li", "Jingtao Zhang", "Nora Niu", "Yan Zheng"] },
-  { id: "B", name: "Topic B", members: ["Zhiyuan Wu", "Thalia Hai", "Mia Wang", "Grace Gu", "Keyu Zhou"] },
-  { id: "C", name: "Topic C", members: ["Yijing Sun", "David Koh", "Angelica Vega", "Wenyu Lu"] },
-  { id: "D", name: "Topic D", members: ["Julia Contino", "Vanessa Kopp", "Yuzhen Yang", "Yutong Meng"] },
+  { id: "A", name: "Topic A: Education Services",                members: ["Eileen Li", "Jingtao Zhang", "Nora Niu", "Yan Zheng"] },
+  { id: "B", name: "Topic B: Health Services",                   members: ["Zhiyuan Wu", "Thalia Hai", "Mia Wang", "Grace Gu", "Keyu Zhou"] },
+  { id: "C", name: "Topic C: Government Services for Firms",     members: ["Yijing Sun", "David Koh", "Angelica Vega", "Wenyu Lu"] },
+  { id: "D", name: "Topic D: Government Services for Citizens",  members: ["Julia Contino", "Vanessa Kopp", "Yuzhen Yang", "Yutong Meng"] },
 ];
 
 export const ASSIGNMENTS: Assignment[] = [

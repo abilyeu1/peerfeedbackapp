@@ -86,13 +86,6 @@ export default function PeerEvalForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (res.status === 409) {
-        setServerError(
-          "It looks like a submission already exists for your name. Contact your TA if this is wrong."
-        );
-        setSubmitting(false);
-        return;
-      }
       if (!res.ok) {
         const j = await res.json().catch(() => ({}));
         setServerError(`Submission failed (${res.status}): ${j.error ?? "unknown"}`);
@@ -210,8 +203,20 @@ export default function PeerEvalForm() {
             <h2 className="text-xl font-semibold text-slate-900">Submission received</h2>
             <p className="mt-2 text-sm text-slate-600">
               Thank you. Your responses are confidential and visible only to the instructors.
-              You can close this tab.
+              You can close this tab, or submit another response below.
             </p>
+            <button
+              onClick={() => {
+                setGroupId("");
+                setRaterName("");
+                setRatings({});
+                setServerError(null);
+                setStep({ kind: "group" });
+              }}
+              className="mt-5 rounded-lg border border-slate-300 bg-white px-5 py-2.5 font-medium text-slate-700 hover:bg-slate-50"
+            >
+              Submit another response
+            </button>
           </div>
         )}
       </main>
