@@ -30,10 +30,6 @@ export async function ensureSchema() {
   await sql`
     CREATE INDEX IF NOT EXISTS ratings_submission_id_idx ON ratings(submission_id);
   `;
-  await sql`
-    CREATE INDEX IF NOT EXISTS submissions_group_rater_idx
-    ON submissions(group_id, rater_name)
-  `;
 }
 
 export type SubmissionRow = {
